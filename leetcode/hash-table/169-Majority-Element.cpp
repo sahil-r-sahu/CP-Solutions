@@ -1,16 +1,23 @@
 class Solution {
 public:
     int majorityElement(vector<int>& nums) {
-        unordered_map<int, int> freq;
-        int n = nums.size();
-        for(auto x:nums){;
-            freq[x]++;
-        }
-        for(auto x : freq) {
-            if(x.second > n/2) {
-                return x.first;
+        int cnt = 1;
+        int cand = nums[0];
+
+        for(int i = 1; i < nums.size(); i++) {
+
+            if(cnt == 0) {
+                cand = nums[i];
+                cnt = 1;
+            }
+            else if(nums[i] == cand) {
+                cnt++;
+            }
+            else {
+                cnt--;
             }
         }
-        return -1;
+
+        return cand;
     }
 };
